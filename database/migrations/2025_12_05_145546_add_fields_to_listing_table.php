@@ -13,11 +13,11 @@ return new class extends Migration {
         Schema::table('listings', function (Blueprint $table) {
             $table->unsignedTinyInteger('beds');
             $table->unsignedTinyInteger('bath');
-            $table->unsignedTinyInteger('area');
+            $table->unsignedSmallInteger('area');
             $table->tinyText('city');
             $table->tinyText('code');
             $table->tinyText('street');
-            $table->tinyText('steet_nr');
+            $table->tinyText('street_nr');
             $table->unsignedInteger('price');
 
         });
@@ -29,7 +29,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('listings', function (Blueprint $table) {
-            Schema::dropColumns('listing', ['beds', 'bath', 'area', 'city', 'code', 'street', 'street_nr', 'price']);
+            Schema::dropColumns('listings', ['beds', 'bath', 'area', 'city', 'code', 'street', 'street_nr', 'price']);
         });
     }
 };
